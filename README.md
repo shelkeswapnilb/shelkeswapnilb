@@ -35,7 +35,7 @@
 ### Latest Releases
 
 <!-- RELEASES:START -->
-* **[HyperPull v12.8.2](https://github.com/shelkeswapnilb/HyperPull/releases/latest)** — `HyperPull` · Windows x64 Portable Release
+* **[HyperPull v12.8.2](https://github.com/shelkeswapnilb/HyperPull/releases/tag/v12.8.2)** — `HyperPull` · published `2026-12-28`
 <!-- RELEASES:END -->
 
 ---
