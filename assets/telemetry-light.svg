@@ -5,7 +5,7 @@
   <text x="20" y="54" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#506773">Latest Release</text>
   <text x="390" y="54" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#1A7F64">HyperPull v12.8.2</text>
   <text x="20" y="78" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#506773">Public Repositories</text>
-  <text x="390" y="78" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#1B3644">2</text>
+  <text x="390" y="78" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#1B3644">4</text>
   <text x="20" y="102" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#506773">Quality Gate</text>
   <text x="390" y="102" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#146B53">177 Tests · -D warnings</text>
   <text x="452" y="26" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#1A7F64">PUBLIC CODEBASE MIX</text>

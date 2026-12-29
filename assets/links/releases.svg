@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 28" width="126" height="28" role="img" aria-label="Latest Release">
-  <rect x="0.5" y="0.5" width="125" height="27" rx="6" fill="#162C38" stroke="#2E5062" stroke-width="1"/>
-  <text x="63.0" y="18.1" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.8" font-weight="700" fill="#F2AD78">Latest Release</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 28" width="143" height="28" role="img" aria-label="Latest Release">
+  <rect x="0.5" y="0.5" width="142" height="27" rx="6" fill="#162C38" stroke="#2E5062" stroke-width="1"/>
+  <g transform="translate(8,6.5) scale(0.625)"><path d="M11.6 3H5a2 2 0 0 0-2 2v6.6a2 2 0 0 0 .6 1.4l7.8 7.8a2 2 0 0 0 2.8 0l6.6-6.6a2 2 0 0 0 0-2.8L13 3.6A2 2 0 0 0 11.6 3z" fill="none" stroke="#F2AD78" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="#2DBC94"/></g>
+  <text x="30" y="18.1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.8" font-weight="700" fill="#F2AD78">Latest Release</text>
 </svg>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 28" width="111" height="28" role="img" aria-label="CUDA GPU">
-  <rect x="0.5" y="0.5" width="110" height="27" rx="6" fill="#152733" stroke="#2B4657" stroke-width="1"/>
-  <circle cx="14" cy="14" r="4.2" fill="#76B900"/>
-  <text x="26" y="18.2" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" font-weight="700" fill="#F5F3EC">CUDA GPU</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 28" width="112" height="28" role="img" aria-label="CUDA GPU">
+  <rect x="0.5" y="0.5" width="111" height="27" rx="6" fill="#152733" stroke="#2B4657" stroke-width="1"/>
+  <g transform="translate(8,6.5) scale(0.625)"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="#76B900" stroke-width="2.1"/><rect x="8.8" y="8.8" width="6.4" height="6.4" rx="1.2" fill="#76B900"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="#76B900" stroke-width="1.8" stroke-linecap="round"/></g>
+  <text x="30" y="18.1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.8" font-weight="700" fill="#F5F3EC">CUDA GPU</text>
 </svg>

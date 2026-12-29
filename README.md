@@ -81,7 +81,7 @@
 ### Releases &amp; Telemetry
 
 <!-- RELEASES:START -->
-- **[HyperPull v12.8.2](https://github.com/shelkeswapnilb/HyperPull/releases/tag/v12.8.2)** &middot; `HyperPull` &middot; `2026-12-28`
+- **[HyperPull v12.8.2](https://github.com/shelkeswapnilb/HyperPull/releases/latest)** &middot; Windows x64 Portable Release
 <!-- RELEASES:END -->
 
 <p align="center">

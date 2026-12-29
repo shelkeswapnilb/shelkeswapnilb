@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 28" width="128" height="28" role="img" aria-label="React &amp; MV3">
-  <rect x="0.5" y="0.5" width="127" height="27" rx="6" fill="#152733" stroke="#2B4657" stroke-width="1"/>
-  <circle cx="14" cy="14" r="4.2" fill="#61DAFB"/>
-  <text x="26" y="18.2" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" font-weight="700" fill="#F5F3EC">React &amp; MV3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 129 28" width="129" height="28" role="img" aria-label="React &amp; MV3">
+  <rect x="0.5" y="0.5" width="128" height="27" rx="6" fill="#152733" stroke="#2B4657" stroke-width="1"/>
+  <g transform="translate(8,6.5) scale(0.625)"><ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61DAFB" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.9" fill="#61DAFB"/></g>
+  <text x="30" y="18.1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.8" font-weight="700" fill="#F5F3EC">React &amp; MV3</text>
 </svg>
