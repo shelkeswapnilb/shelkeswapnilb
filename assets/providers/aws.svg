@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 24" width="86" height="24" role="img" aria-label="AWS">
+  <rect x="0.5" y="0.5" width="85" height="23" rx="5" fill="#232F3E" stroke="#FF9900" stroke-opacity="0.45" stroke-width="1"/>
+  
+  <g transform="translate(7,6)"><path d="M1 8.2c3.2 2.4 7.8 2.4 11 0" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.2l2.1.4-.7 2" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.5" y="1.2" width="8" height="4.2" rx="1" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></g>
+  <text x="26.0" y="15.8" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF">AWS</text>
+</svg>

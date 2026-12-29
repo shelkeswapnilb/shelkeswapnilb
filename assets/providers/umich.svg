@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99 24" width="99" height="24" role="img" aria-label="U-Michigan">
+  <rect x="0.5" y="0.5" width="98" height="23" rx="5" fill="#00274C" stroke="#FFCB05" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="4" height="23" rx="2" fill="#FFCB05"/>
+  
+  <text x="51.0" y="15.8" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#FFCB05">U-Michigan</text>
+</svg>

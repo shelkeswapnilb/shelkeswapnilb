@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 28" width="128" height="28" role="img" aria-label="React &amp; MV3">
+  <rect x="0.5" y="0.5" width="127" height="27" rx="6" fill="#152733" stroke="#2B4657" stroke-width="1"/>
+  <circle cx="14" cy="14" r="4.2" fill="#61DAFB"/>
+  <text x="26" y="18.2" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-size="12" font-weight="700" fill="#F5F3EC">React &amp; MV3</text>
+</svg>

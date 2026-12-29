@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28">
-  <rect width="28" height="28" rx="6" fill="#0F62FE"/>
-  <text x="14" y="17.8" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="10.2" letter-spacing="0.4" fill="#FFFFFF">IBM</text>
-  <line x1="3" y1="11.2" x2="25" y2="11.2" stroke="#0F62FE" stroke-width="0.9"/>
-  <line x1="3" y1="14.0" x2="25" y2="14.0" stroke="#0F62FE" stroke-width="0.9"/>
-  <line x1="3" y1="16.8" x2="25" y2="16.8" stroke="#0F62FE" stroke-width="0.9"/>
-</svg>
