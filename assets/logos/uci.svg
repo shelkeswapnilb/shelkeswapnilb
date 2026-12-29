@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28">
+  <rect width="28" height="28" rx="6" fill="#0064A4"/>
+  <rect x="4" y="21" width="20" height="2.4" rx="1" fill="#FFD200"/>
+  <text x="14" y="16.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9" fill="#FFFFFF">UCI</text>
+</svg>
