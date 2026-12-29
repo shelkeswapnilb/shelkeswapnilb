@@ -5,7 +5,7 @@
   <text x="20" y="57" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#98AEBC">Latest Release</text>
   <text x="390" y="57" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#2DBC94">HyperPull v12.8.2</text>
   <text x="20" y="83" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#98AEBC">Public Repositories</text>
-  <text x="390" y="83" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#FAF8F3">4</text>
+  <text x="390" y="83" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#FAF8F3">2</text>
   <text x="20" y="109" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#98AEBC">Quality Gate</text>
   <text x="390" y="109" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#B5FFC2">177 Tests · -D warnings</text>
   <text x="20" y="131" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" fill="#98AEBC">Auto-synced 2026-12-29 UTC</text>

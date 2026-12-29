@@ -103,7 +103,7 @@
       <strong>Latest Releases</strong>
       <ul>
 <!-- RELEASES:START -->
-        <li><strong><a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest">HyperPull v12.8.2</a></strong> &mdash; Windows x64 Portable Release</li>
+  <li><strong><a href="https://github.com/shelkeswapnilb/HyperPull/releases/tag/v12.8.2">HyperPull v12.8.2</a></strong> &mdash; <code>HyperPull</code> &middot; <code>2026-12-28</code></li>
 <!-- RELEASES:END -->
       </ul>
     </td>
@@ -111,7 +111,7 @@
       <strong>Recent Public Activity</strong>
       <ul>
 <!-- ACTIVITY:START -->
-        <li><code>2026-12-29</code> &middot; <strong><a href="https://github.com/shelkeswapnilb/HyperPull">HyperPull</a></strong> &mdash; v12.8.2 multi-server capture &amp; showcase sync</li>
+  <li><code>2026-12-29</code> &middot; <strong><a href="https://github.com/shelkeswapnilb/HyperPull">HyperPull</a></strong> &mdash; Local-first 10.8 MB Rust multi-NIC download engine wit</li>
 <!-- ACTIVITY:END -->
       </ul>
     </td>
