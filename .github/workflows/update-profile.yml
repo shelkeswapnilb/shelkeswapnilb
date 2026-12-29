@@ -1,4 +1,4 @@
-name: Update Profile Telemetry & Latest Releases
+name: Update Profile Telemetry, Releases & Contribution Snake
 
 on:
   schedule:
@@ -15,29 +15,40 @@ concurrency:
 jobs:
   refresh-profile:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3
-        uses: actions/setup-python@v5
+      - name: Generate Slate & Burnt Sienna Contribution Snake SVGs
+        uses: Platane/snk/svg-only@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          python-version: "3.12"
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-light.svg?color_snake=%23A93400&color_dots=%23EFECE2,%23C7E8DE,%2366C2A7,%231E8E70,%231B3644
+            assets/snake-dark.svg?color_snake=%23F2AD78&color_dots=%23161B22,%231A3842,%231F6F5B,%232DBC94,%23B5FFC2
 
-      - name: Refresh telemetry SVGs & latest releases
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Refresh telemetry SVGs, releases & activity feed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/update_profile.py
 
-      - name: Commit updated telemetry (if changed)
+      - name: Commit updated profile assets (if changed)
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md assets/metrics-dark.svg assets/metrics-light.svg
-            git commit -m "chore(profile): refresh live telemetry & latest releases"
+            git add README.md assets/telemetry-dark.svg assets/telemetry-light.svg assets/snake-dark.svg assets/snake-light.svg
+            git commit -m "chore(profile): refresh live telemetry, releases & contribution snake"
+            git pull --rebase origin main
             git push
           else
-            echo "No profile telemetry changes to commit."
+            echo "No profile updates to commit."
           fi

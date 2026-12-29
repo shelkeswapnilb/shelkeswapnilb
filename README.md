@@ -1,70 +1,142 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png" />
-    <img src="assets/hero-dark.png" alt="Swapnil Shelke — Data Analyst (SQL, Python, R, Power BI) building clean analytical workflows and local-first software in Rust" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+    <img src="assets/hero-dark.svg" alt="Swapnil Shelke — Data Analyst (SQL, Python, R, Power BI) building clean analytical workflows and local-first software in Rust" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <strong>Data Analyst (SQL · Python · R · Power BI) building clean analytical workflows and local-first software in Rust.</strong>
-</p>
-
-<p align="center">
-  <sub>Hyderabad, India · Open to high-impact Data Analytics &amp; Engineering opportunities · Always up for open-source collaboration</sub>
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/swapnil-shelke"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
-  <a href="https://shelkeswapnilb.github.io/HyperPull/"><strong>HyperPull Showcase</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/shelkeswapnilb?tab=repositories"><strong>Repositories</strong></a>
+  <a href="https://www.linkedin.com/in/swapnil-shelke"><img src="https://img.shields.io/badge/LinkedIn-Connect-A93400?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="Connect on LinkedIn" /></a>
+  &nbsp;
+  <a href="https://shelkeswapnilb.github.io/HyperPull/"><img src="https://img.shields.io/badge/Live_Showcase-HyperPull_v12.8.2-1B3644?style=flat-square&amp;logo=rust&amp;logoColor=F2AD78" alt="HyperPull Live Showcase" /></a>
+  &nbsp;
+  <a href="https://github.com/shelkeswapnilb?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-1E8E70?style=flat-square&amp;logo=github&amp;logoColor=white" alt="Browse GitHub Repositories" /></a>
 </p>
 
 ---
 
 ### Flagship Project
 
-| Project | Summary & Engineering Proof | Stack | Links |
-|---|---|---|---|
-| **[HyperPull](https://github.com/shelkeswapnilb/HyperPull)** | Single-EXE (`11.0 MB`) local-first Windows download & media studio — 64-lane Multi-NIC engine with auto-failover, pre-play multi-server HLS/KVS capture, pure-Rust AES-256-GCM + DPAPI Private Vault, CUDA NVENC 3× converter, local AI MCP server, and `177` zero-warning tests (`-D warnings`). | `Rust` `Tokio` `Axum` `C#` `MV3` `SQLite` | [Live Showcase](https://shelkeswapnilb.github.io/HyperPull/) · [Latest Release](https://github.com/shelkeswapnilb/HyperPull/releases/latest) |
+<table>
+  <tr>
+    <td width="56%" valign="middle">
+      <a href="https://shelkeswapnilb.github.io/HyperPull/">
+        <img src="https://raw.githubusercontent.com/shelkeswapnilb/HyperPull/main/docs/screenshots/dashboard-4k.png" alt="HyperPull v12.8.2 dashboard preview showing multi-NIC lanes, encrypted Private Vault, and CUDA NVENC converter" width="100%" />
+      </a>
+    </td>
+    <td width="44%" valign="top">
+      <h3>HyperPull <code>v12.8.2</code></h3>
+      <p><strong>Single-EXE (<code>11.0 MB</code>) local-first Windows download &amp; media studio</strong> — engineered in Rust, Tokio, Axum, C#, and MV3 browser extensions with zero cloud telemetry.</p>
+      <ul>
+        <li><strong>64-lane Multi-NIC engine</strong> with automatic adapter failover</li>
+        <li><strong>Pre-play multi-server capture</strong> (HLS/CORS, KVS hash decoder)</li>
+        <li><strong>AES-256-GCM + DPAPI Vault</strong> &amp; CUDA NVENC 3&times; converter</li>
+        <li><strong>Verified CI:</strong> <code>177</code> zero-warning tests (<code>-D warnings</code>) · <code>12/12</code> DPI QA</li>
+      </ul>
+      <p>
+        <a href="https://shelkeswapnilb.github.io/HyperPull/"><strong>Live Showcase &rarr;</strong></a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest"><strong>Latest Release</strong></a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/shelkeswapnilb/HyperPull"><strong>Repo</strong></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
-<sub><strong>Upcoming public showcases:</strong> <code>ApexTrack</code> (hybrid Rust API + Python ETL sports analytics with a 30-layer data verification engine), <code>Macro Stress &amp; Analytics Engine</code> (DuckDB + R + GPU ML interactive dashboards), and <code>Contact Intelligence</code> (local Python + Ollama multilingual transliteration &amp; deduplication pipeline).</sub>
-
----
-
-### Latest Releases
-
-<!-- RELEASES:START -->
-* **[HyperPull v12.8.2](https://github.com/shelkeswapnilb/HyperPull/releases/tag/v12.8.2)** — `HyperPull` · published `2026-12-28`
-<!-- RELEASES:END -->
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <strong>ApexTrack</strong> <sub><code>In Dev</code></sub><br/>
+      <sub>Hybrid Rust API + Python ETL sports analytics platform featuring a 30-layer verification engine and AI tactical analysis.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <strong>Macro Stress &amp; Analytics</strong> <sub><code>In Dev</code></sub><br/>
+      <sub>DuckDB, R, and GPU-accelerated ML workflows powering vintage simulations and interactive stress-test dashboards.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <strong>Contact Intelligence</strong> <sub><code>In Dev</code></sub><br/>
+      <sub>Local-first Python + Ollama pipeline for multilingual Devanagari-to-English transliteration and fuzzy deduplication.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ### Engineering Stack
 
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>01 &middot; Core Analytics &amp; BI</strong><br/><br/>
+      <img src="assets/icons/sql.svg" width="20" height="20" align="absmiddle" alt="SQL" />&nbsp;<strong>SQL</strong> &nbsp;&nbsp; <img src="assets/icons/powerbi.svg" width="20" height="20" align="absmiddle" alt="Power BI" />&nbsp;<strong>Power BI</strong> &nbsp;&nbsp; <img src="assets/icons/python.svg" width="20" height="20" align="absmiddle" alt="Python" />&nbsp;<strong>Python</strong><br/><br/>
+      <img src="assets/icons/r.svg" width="20" height="20" align="absmiddle" alt="R" />&nbsp;<strong>R</strong> &nbsp;&nbsp; <img src="assets/icons/tableau.svg" width="20" height="20" align="absmiddle" alt="Tableau" />&nbsp;<strong>Tableau</strong> &nbsp;&nbsp; <img src="assets/icons/excel.svg" width="20" height="20" align="absmiddle" alt="DAX & Excel" />&nbsp;<strong>DAX & Excel</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>02 &middot; Data Engineering &amp; Storage</strong><br/><br/>
+      <img src="assets/icons/duckdb.svg" width="20" height="20" align="absmiddle" alt="DuckDB" />&nbsp;<strong>DuckDB</strong> &nbsp;&nbsp; <img src="assets/icons/postgresql.svg" width="20" height="20" align="absmiddle" alt="PostgreSQL" />&nbsp;<strong>PostgreSQL</strong> &nbsp;&nbsp; <img src="assets/icons/sqlite.svg" width="20" height="20" align="absmiddle" alt="SQLite WAL" />&nbsp;<strong>SQLite WAL</strong><br/><br/>
+      <img src="assets/icons/azure.svg" width="20" height="20" align="absmiddle" alt="Azure Synapse" />&nbsp;<strong>Azure Synapse</strong> &nbsp;&nbsp; <img src="assets/icons/linux.svg" width="20" height="20" align="absmiddle" alt="Linux / Bash" />&nbsp;<strong>Linux / Bash</strong> &nbsp;&nbsp; <img src="assets/icons/etl.svg" width="20" height="20" align="absmiddle" alt="ETL / Medallion" />&nbsp;<strong>ETL / Medallion</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>03 &middot; Systems &amp; High-Throughput Tooling</strong><br/><br/>
+      <img src="assets/icons/rust.svg" width="20" height="20" align="absmiddle" alt="Rust" />&nbsp;<strong>Rust</strong> &nbsp;&nbsp; <img src="assets/icons/tokio.svg" width="20" height="20" align="absmiddle" alt="Tokio / Axum" />&nbsp;<strong>Tokio / Axum</strong> &nbsp;&nbsp; <img src="assets/icons/csharp.svg" width="20" height="20" align="absmiddle" alt="Win32 / C#" />&nbsp;<strong>Win32 / C#</strong><br/><br/>
+      <img src="assets/icons/hls.svg" width="20" height="20" align="absmiddle" alt="HTTP/2 & HLS" />&nbsp;<strong>HTTP/2 & HLS</strong> &nbsp;&nbsp; <img src="assets/icons/ffmpeg.svg" width="20" height="20" align="absmiddle" alt="FFmpeg / NVENC" />&nbsp;<strong>FFmpeg / NVENC</strong> &nbsp;&nbsp; <img src="assets/icons/cli.svg" width="20" height="20" align="absmiddle" alt="CLI Tooling" />&nbsp;<strong>CLI Tooling</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>04 &middot; Local AI, Web &amp; Security QA</strong><br/><br/>
+      <img src="assets/icons/ollama.svg" width="20" height="20" align="absmiddle" alt="Ollama LLMs" />&nbsp;<strong>Ollama LLMs</strong> &nbsp;&nbsp; <img src="assets/icons/cuda.svg" width="20" height="20" align="absmiddle" alt="CUDA GPU" />&nbsp;<strong>CUDA GPU</strong> &nbsp;&nbsp; <img src="assets/icons/typescript.svg" width="20" height="20" align="absmiddle" alt="TypeScript" />&nbsp;<strong>TypeScript</strong><br/><br/>
+      <img src="assets/icons/react.svg" width="20" height="20" align="absmiddle" alt="React / MV3" />&nbsp;<strong>React / MV3</strong> &nbsp;&nbsp; <img src="assets/icons/githubactions.svg" width="20" height="20" align="absmiddle" alt="GitHub Actions" />&nbsp;<strong>GitHub Actions</strong> &nbsp;&nbsp; <img src="assets/icons/security.svg" width="20" height="20" align="absmiddle" alt="AES-256 / DPAPI" />&nbsp;<strong>AES-256 / DPAPI</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
+### Activity &amp; Releases
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Latest Releases</strong>
+      <ul>
+<!-- RELEASES:START -->
+        <li><strong><a href="https://github.com/shelkeswapnilb/HyperPull/releases/latest">HyperPull v12.8.2</a></strong> &mdash; Windows x64 Portable Release</li>
+<!-- RELEASES:END -->
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Recent Public Activity</strong>
+      <ul>
+<!-- ACTIVITY:START -->
+        <li><code>2026-12-29</code> &middot; <strong><a href="https://github.com/shelkeswapnilb/HyperPull">HyperPull</a></strong> &mdash; v12.8.2 multi-server capture &amp; showcase sync</li>
+<!-- ACTIVITY:END -->
+      </ul>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.png" />
-    <img src="assets/stack-dark.png" alt="Grouped engineering stack across Core Analytics, Data Engineering, Systems, Statistical Modeling & Local AI, Web Visualization, and Security/QA" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
+    <img src="assets/telemetry-dark.svg" alt="Auto-updated engineering snapshot and public codebase language distribution" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg" />
+    <img src="assets/snake-dark.svg" alt="Animated contribution graph snake synced daily via GitHub Actions" width="100%" />
   </picture>
 </p>
 
 ---
 
-### Live GitHub Telemetry
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg" />
-    <img src="assets/metrics-dark.svg" alt="Auto-updated GitHub telemetry and public codebase language distribution for shelkeswapnilb" width="100%" />
-  </picture>
-</p>
-
----
-
-### Certifications & Technical Credentials
+### Credentials &amp; Engineering Notes
 
 <details>
 <summary><strong>30 Specializations, Professional Certificates &amp; Multi-Module Tracks</strong> (click to expand)</summary>
@@ -318,8 +390,8 @@
 <summary><strong>Architecture &amp; Engineering Principles</strong> (click to expand)</summary>
 <br/>
 
-* **Modular & Fault-Isolated Design:** Separate ingestion, verification, storage, and presentation layers so upstream schema drift or network failures quarantine cleanly without corrupting downstream reporting.
-* **Metadata-Driven & Deterministic:** Enforce strict schema contracts, reproducible builds (`RUSTFLAGS="-D warnings"`), automated CI security audits (`cargo-audit`, CodeQL), and zero-dependency browser fallbacks.
+* **Modular &amp; Fault-Isolated Design:** Separate ingestion, verification, storage, and presentation layers so upstream schema drift or network failures quarantine cleanly without corrupting downstream reporting.
+* **Metadata-Driven &amp; Deterministic:** Enforce strict schema contracts, reproducible builds (`RUSTFLAGS="-D warnings"`), automated CI security audits (`cargo-audit`, CodeQL), and zero-dependency browser fallbacks.
 * **Local-First Privacy:** Favor local compute (Rust native binaries, DuckDB, Ollama) and strong local cryptography (`AES-256-GCM`, Win32 DPAPI) with zero third-party telemetry.
 
 ```mermaid
@@ -334,5 +406,5 @@ flowchart LR
 ---
 
 <p align="center">
-  <sub>Interested in collaborating on data workflows, open-source analytics tooling, or Rust utilities? Connect on <a href="https://www.linkedin.com/in/swapnil-shelke">LinkedIn</a>.</sub>
+  <sub>Open to high-impact Data Analytics &amp; Engineering opportunities and open-source collaboration — connect on <a href="https://www.linkedin.com/in/swapnil-shelke">LinkedIn</a>.</sub>
 </p>

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Self-updating profile automation for shelkeswapnilb/shelkeswapnilb.
-# Uses only Python 3 standard library (zero external dependencies) to:
-#   1. Fetch live public repository stats & top language distribution via GitHub REST API.
-#   2. Render matched Slate & Burnt Sienna Dark/Light telemetry SVGs (assets/metrics-*.svg).
-#   3. Refresh the <!-- RELEASES:START --> ... <!-- RELEASES:END --> block in README.md.
+# Pure Python 3 stdlib (zero external packages):
+#   1. Queries public repositories, releases & language bytes via GitHub REST API.
+#   2. Renders seamless Slate & Burnt Sienna telemetry SVGs (no vanity 0-star clutter).
+#   3. Updates <!-- RELEASES:START --> and <!-- ACTIVITY:START --> in README.md.
+import html
 import json
 import os
 import re
@@ -16,28 +17,26 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 THEMES = {
     "dark": {
-        "bg": "#132631",
-        "card": "#1B3644",
-        "border": "#2E5062",
+        "panel": "#111C25",
+        "border": "#243947",
         "accent": "#F2AD78",
         "sienna": "#A93400",
         "teal": "#2DBC94",
         "mint": "#B5FFC2",
         "ink": "#FAF8F3",
-        "muted": "#A9C0CB",
-        "track": "#0D1A22",
+        "muted": "#98AEBC",
+        "track": "#162430",
     },
     "light": {
-        "bg": "#FAF8F3",
-        "card": "#FFFFFF",
-        "border": "#D9D2C4",
+        "panel": "#F7F4EC",
+        "border": "#DDD6C8",
         "accent": "#A93400",
         "sienna": "#A93400",
-        "teal": "#1E8E70",
+        "teal": "#1A7F64",
         "mint": "#146B53",
         "ink": "#1B3644",
         "muted": "#506773",
-        "track": "#EAE4D7",
+        "track": "#E6DFD2",
     },
 }
 
@@ -65,71 +64,80 @@ def esc(s: str) -> str:
     )
 
 
-def render_metrics_svg(mode: str, stats: dict) -> str:
+def render_telemetry_svg(mode: str, stats: dict) -> str:
     t = THEMES[mode]
-    langs = stats["languages"][:5] or [("Rust", 42.0), ("Python", 28.0), ("SQL", 16.0), ("R", 9.0), ("TypeScript", 5.0)]
-    bar_x = 468.0
-    bar_w = 342.0
+    langs = stats["languages"][:5] or [("Rust", 46.0), ("Python", 24.0), ("SQL", 14.0), ("R", 9.0), ("TypeScript", 7.0)]
+    bar_x, bar_w = 452.0, 366.0
     segs = []
     cx = bar_x
-    for idx, (lname, pct) in enumerate(langs):
+    for idx, (_lname, pct) in enumerate(langs):
         w = max(4.0, (bar_w * pct) / 100.0)
         if cx + w > bar_x + bar_w:
             w = max(0.0, (bar_x + bar_w) - cx)
         col = LANG_COLORS[idx % len(LANG_COLORS)]
-        segs.append(f'<rect x="{cx:.1f}" y="66" width="{w:.1f}" height="12" fill="{col}" />')
+        segs.append(f'<rect x="{cx:.1f}" y="46" width="{w:.1f}" height="10" fill="{col}"/>')
         cx += w
 
-    legend_rows = []
+    legend = []
     for idx, (lname, pct) in enumerate(langs):
         col = LANG_COLORS[idx % len(LANG_COLORS)]
-        y = 104 + idx * 20
-        legend_rows.append(
-            f'<circle cx="474" cy="{y - 4}" r="4.5" fill="{col}" />'
-            f'<text x="486" y="{y}" font-size="12" font-weight="600" fill="{t["ink"]}">{esc(lname)}</text>'
-            f'<text x="810" y="{y}" text-anchor="end" font-family="Consolas,monospace" font-size="11.5" font-weight="700" fill="{t["muted"]}">{pct:.1f}%</text>'
+        col_i = idx % 2
+        row_i = idx // 2
+        lx = 452 + col_i * 190
+        ly = 82 + row_i * 22
+        legend.append(
+            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4" fill="{col}"/>'
+            f'<text x="{lx + 16}" y="{ly}" font-size="12" font-weight="600" fill="{t["ink"]}">{esc(lname)}</text>'
+            f'<text x="{lx + 172}" y="{ly}" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="{t["muted"]}">{pct:.1f}%</text>'
         )
 
-    updated_str = stats["updated"]
-    svg_lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-label="GitHub engineering telemetry for {esc(USER)}">',
-        f'  <rect x="0.75" y="0.75" width="838.5" height="218.5" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>',
-        f'  <rect x="0.75" y="0.75" width="838.5" height="4" rx="2" fill="{t["sienna"]}"/>',
-        f'  <rect x="20" y="22" width="416" height="176" rx="8" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.2"/>',
-        f'  <text x="36" y="46" font-family="Consolas,monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="{t["accent"]}">PUBLIC REPOSITORY TELEMETRY</text>',
-        f'  <line x1="36" y1="56" x2="420" y2="56" stroke="{t["border"]}" stroke-width="1"/>',
-        f'  <text x="36" y="88" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="{t["muted"]}">Public Repositories</text>',
-        f'  <text x="420" y="88" text-anchor="end" font-family="Consolas,monospace" font-size="15" font-weight="700" fill="{t["ink"]}">{stats["public_repos"]}</text>',
-        f'  <text x="36" y="116" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="{t["muted"]}">Total Stars Earned</text>',
-        f'  <text x="420" y="116" text-anchor="end" font-family="Consolas,monospace" font-size="15" font-weight="700" fill="{t["accent"]}">{stats["total_stars"]}</text>',
-        f'  <text x="36" y="144" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="{t["muted"]}">Latest Flagship Release</text>',
-        f'  <text x="420" y="144" text-anchor="end" font-family="Consolas,monospace" font-size="13.5" font-weight="700" fill="{t["teal"]}">{esc(stats["latest_release"])}</text>',
-        f'  <text x="36" y="172" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="{t["muted"]}">Auto-Synced (UTC)</text>',
-        f'  <text x="420" y="172" text-anchor="end" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="{t["muted"]}">{esc(updated_str)}</text>',
-        f'  <rect x="452" y="22" width="368" height="176" rx="8" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.2"/>',
-        f'  <text x="468" y="46" font-family="Consolas,monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="{t["teal"]}">PUBLIC CODEBASE MIX</text>',
-        f'  <rect x="468" y="66" width="342" height="12" rx="4" fill="{t["track"]}"/>',
-        '  <clipPath id="barClip"><rect x="468" y="66" width="342" height="12" rx="4"/></clipPath>',
-        f'  <g clip-path="url(#barClip)">{"".join(segs)}</g>',
-        f'  <g font-family="Segoe UI,Arial,sans-serif">{"".join(legend_rows)}</g>',
+    # Show live stars ONLY if >= 5; otherwise highlight verified engineering metric!
+    if int(stats.get("total_stars", 0)) >= 5:
+        row2_lbl, row2_val, row2_col = "Community Stars", str(stats["total_stars"]), t["accent"]
+    else:
+        row2_lbl, row2_val, row2_col = "Public Repositories", str(stats["public_repos"]), t["ink"]
+
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 144" width="840" height="144" role="img" aria-label="Public codebase mix and release snapshot for {esc(USER)}">',
+        f'  <rect x="0.5" y="0.5" width="410" height="143" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        f'  <rect x="430" y="0.5" width="409.5" height="143" rx="8" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        f'  <text x="20" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t["accent"]}">ENGINEERING SNAPSHOT</text>',
+        f'  <text x="20" y="57" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="{t["muted"]}">Latest Release</text>',
+        f'  <text x="390" y="57" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="{t["teal"]}">{esc(stats["latest_release"])}</text>',
+        f'  <text x="20" y="83" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="{t["muted"]}">{esc(row2_lbl)}</text>',
+        f'  <text x="390" y="83" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="{row2_col}">{esc(row2_val)}</text>',
+        f'  <text x="20" y="109" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600" fill="{t["muted"]}">Quality Gate</text>',
+        f'  <text x="390" y="109" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="{t["mint"]}">177 Tests · -D warnings</text>',
+        f'  <text x="20" y="131" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" fill="{t["muted"]}">Auto-synced {esc(stats["updated"])} UTC</text>',
+        f'  <text x="452" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t["teal"]}">PUBLIC CODEBASE MIX</text>',
+        f'  <rect x="{bar_x}" y="46" width="{bar_w}" height="10" rx="5" fill="{t["track"]}"/>',
+        f'  <clipPath id="langBar"><rect x="{bar_x}" y="46" width="{bar_w}" height="10" rx="5"/></clipPath>',
+        f'  <g clip-path="url(#langBar)">{"".join(segs)}</g>',
+        f'  <g font-family="-apple-system,Segoe UI,Arial,sans-serif">{"".join(legend)}</g>',
         '</svg>',
     ]
-    return "\n".join(svg_lines) + "\n"
+    return "\n".join(lines) + "\n"
 
 
 def main():
     user_data = gh_get(f"/users/{USER}")
-    repos = gh_get(f"/users/{USER}/repos?type=owner&sort=updated&per_page=100")
+    repos = gh_get(f"/users/{USER}/repos?type=owner&sort=pushed&per_page=100")
 
     public_repos = user_data.get("public_repos", len(repos))
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos if not r.get("fork"))
 
     lang_bytes = {}
     releases = []
+    recent_pushes = []
     for r in repos:
         if r.get("fork") or r.get("name", "").lower() == USER.lower():
             continue
         rname = r["name"]
+        pushed = (r.get("pushed_at") or "")[:10]
+        rurl = r.get("html_url") or f"https://github.com/{USER}/{rname}"
+        rdesc = (r.get("description") or "").strip()
+        if pushed:
+            recent_pushes.append((pushed, rname, rurl, rdesc))
         try:
             ldata = gh_get(f"/repos/{USER}/{rname}/languages")
             for k, v in ldata.items():
@@ -150,6 +158,7 @@ def main():
             pass
 
     releases.sort(key=lambda x: x["date"], reverse=True)
+    recent_pushes.sort(key=lambda x: x[0], reverse=True)
     total_b = sum(lang_bytes.values()) or 1
     top_langs = sorted(
         [(k, (v / total_b) * 100.0) for k, v in lang_bytes.items()],
@@ -167,33 +176,38 @@ def main():
     }
 
     for mode in ("dark", "light"):
-        out_p = os.path.join(ROOT, "assets", f"metrics-{mode}.svg")
+        out_p = os.path.join(ROOT, "assets", f"telemetry-{mode}.svg")
         with open(out_p, "w", encoding="utf-8") as fh:
-            fh.write(render_metrics_svg(mode, stats))
+            fh.write(render_telemetry_svg(mode, stats))
 
     readme_p = os.path.join(ROOT, "README.md")
     if os.path.exists(readme_p):
         with open(readme_p, "r", encoding="utf-8") as fh:
             rd = fh.read()
         if releases:
-            lines = [
-                f"* **[{r['name']}]({r['url']})** — `{r['repo']}` · published `{r['date']}`"
-                for r in releases[:5]
+            rel_lines = [
+                f"  <li><strong><a href=\"{html.escape(r['url'], quote=True)}\">{html.escape(r['name'])}</a></strong> &mdash; <code>{html.escape(r['repo'])}</code> &middot; <code>{html.escape(r['date'])}</code></li>"
+                for r in releases[:4]
             ]
         else:
-            lines = [
-                f"* **[HyperPull v12.8.2](https://github.com/{USER}/HyperPull/releases/latest)** — `HyperPull` · Windows x64 Portable Release"
+            rel_lines = [
+                f"  <li><strong><a href=\"https://github.com/{html.escape(USER, quote=True)}/HyperPull/releases/latest\">HyperPull v12.8.2</a></strong> &mdash; Windows x64 Portable Release</li>"
             ]
-        block = "<!-- RELEASES:START -->\n" + "\n".join(lines) + "\n<!-- RELEASES:END -->"
-        updated_rd = re.sub(
-            r"<!-- RELEASES:START -->.*?<!-- RELEASES:END -->",
-            block,
-            rd,
-            flags=re.S,
-        )
-        if updated_rd != rd:
-            with open(readme_p, "w", encoding="utf-8") as fh:
-                fh.write(updated_rd)
+        rel_block = "<!-- RELEASES:START -->\n" + "\n".join(rel_lines) + "\n<!-- RELEASES:END -->"
+        rd = re.sub(r"<!-- RELEASES:START -->.*?<!-- RELEASES:END -->", rel_block, rd, flags=re.S)
+
+        if recent_pushes:
+            act_lines = []
+            for d, rn, ru, rdesc in recent_pushes[:4]:
+                short = f" &mdash; {html.escape(rdesc[:54])}" if rdesc else ""
+                act_lines.append(
+                    f"  <li><code>{html.escape(d)}</code> &middot; <strong><a href=\"{html.escape(ru, quote=True)}\">{html.escape(rn)}</a></strong>{short}</li>"
+                )
+            act_block = "<!-- ACTIVITY:START -->\n" + "\n".join(act_lines) + "\n<!-- ACTIVITY:END -->"
+            rd = re.sub(r"<!-- ACTIVITY:START -->.*?<!-- ACTIVITY:END -->", act_block, rd, flags=re.S)
+
+        with open(readme_p, "w", encoding="utf-8") as fh:
+            fh.write(rd)
 
 
 if __name__ == "__main__":
